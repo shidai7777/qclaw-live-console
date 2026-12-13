@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>直播运营管理台（轻量版）</title>
+<style>
+  :root{color-scheme:light dark}
+  body{margin:0;height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:#f5f6fa;color:#1f2329;display:flex;align-items:center;justify-content:center}
+  .card{background:#fff;border-radius:16px;padding:40px 32px;max-width:460px;width:calc(100% - 48px);text-align:center;box-shadow:0 8px 32px rgba(0,0,0,.06)}
+  h1{font-size:18px;margin:0 0 10px}
+  p{font-size:14px;line-height:1.7;color:#646a73;margin:0 0 22px}
+  a.btn{display:inline-block;padding:12px 26px;border-radius:999px;background:#0f6fff;color:#fff;text-decoration:none;font-size:15px;font-weight:600}
+  small{display:block;margin-top:16px;font-size:12px;color:#9aa0a6;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>直播运营管理台（轻量版）</h1>
+  <p>轻量版已就绪，点击进入。本版数据已剔除逐字稿全文，<br>体积从 23MB 降到 0.9MB，适合手机弱网打开。</p>
+  <a class="btn" id="go" href="live-console.html">进入管理台</a>
+  <div id="st" style="margin-top:18px;font-size:12px;line-height:1.8;color:#646a73">同步状态读取中…</div>
+  <small>若页面空白，请用带 sharecode 的完整链接重新打开。</small>
+</div>
+<script>
+(function(){
+  var q=location.search||'';
+  var a=document.getElementById('go');
+  a.href='live-console.html'+q;
+  var st=document.getElementById('st');
+  function withSC(u){ return u+((q.indexOf('?')===0)?q.replace('?','?'):''); }
+  function txt(s){ st.textContent=s; }
+  fetch('workbench_data.json'+q,{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){
+    var t=[];
+    t.push('数据日期 '+(d&&d.dataDate||'?')+' ｜ 导出时刻 '+(d&&d.exportedAt||'?'));
+    t.push('账号 '+(d&&d.accounts?d.accounts.length:'?')+' ｜ 场次 '+(d&&d.sessions?d.sessions.length:'?'));
+    txt(t.join('　·　'));
+  }).catch(function(){ txt('同步状态取数失败（可能为弱网，直接进管理台亦可）'); });
+})();
+</script>
+</body>
+</html>
